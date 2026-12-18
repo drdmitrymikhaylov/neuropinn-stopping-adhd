@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026-12-18
+
+- The within-ADHD reversal of 2026-10-30 (boundary tracks variability −0.63
+  more than accuracy 0.54) re-read: the raw order rests on one child —
+  without the child at drift 0.13 it is 0.66 against −0.63 — and neither
+  correlation differs from the controls' by more than chance (permutation
+  p = 0.09 and 0.30). What does hold inside the ADHD group is the partial
+  correlation with variability given accuracy, −0.47 [−0.71, −0.13] on all
+  35 (−0.36 [−0.64, −0.05] without that child), where the controls read −0.04
+  [−0.39, +0.32]; the group difference in it is p = 0.10.
+- Correction of the 2026-10-30 "identity": w = v·a is not logit(accuracy) up
+  to scatter — regressed on it, w = 1.94·logit(accuracy) − 1.22 (slope
+  bootstrap 1.81–2.10); sigmoid(w) sits above accuracy for all 39 children
+  above the median accuracy and below it for 31 of the 40 at or below; the
+  0.0002 mean deviation is the crossing point (accuracy 0.82). Given accuracy
+  the stretch correlates −0.38 with RT variability and +0.30 with the KS
+  misfit; it classifies at 0.62 alone and lowers accuracy's 0.729 to 0.719.
+- Bootstrap intervals on the 10-30 "accuracy + one parameter" table: adding
+  the boundary is +0.001 [−0.032, +0.032] (helps in 47 % of resamples);
+  adding the drift never helps (accuracy ahead or level in 4 990 of 5 000);
+  the drift alone is behind accuracy by +0.025 [+0.001, +0.053] and t₀ alone
+  by +0.123 [+0.008, +0.244] — the two parameter-vs-accuracy comparisons on
+  the page whose intervals clear zero (the three-parameter set's did not).
+- New section "Within the ADHD group, and what the identity hides";
+  `results/within_group_check.json`, `tests/test_within_group.py`; three
+  sentences of the 2026-10-30 section qualified in place.
+
 ## 2026-10-30
 
 - Correction: the page said the boundary *a* "correlates with reaction-time

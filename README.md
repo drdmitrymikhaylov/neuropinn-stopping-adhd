@@ -152,7 +152,10 @@ response, sigmoid(*v*·*a*), to each child's share of correct answers, so
 sigmoid(*w*) differs from accuracy by 0.0002 on average over the 79 children,
 sd 0.064, at most 0.138. The "0.95" above is the correlation on the wrong
 scale: the drift correlates **0.98 with logit(accuracy)** (*w* 0.97). The
-drift is not a finding about accuracy; it is accuracy, transformed.
+drift is not a finding about accuracy; it is accuracy, transformed. (*Re-read
+2026-12-18:* the transform is not the identity — *w* runs at 1.94 times
+logit(accuracy), and the 0.0002 is where the two lines cross; see "Within
+the ADHD group, and what the identity hides" below.)
 
 **The boundary.** The correlation with reaction-time variability is real
 (−0.55) but the one with accuracy is larger (0.67; Spearman 0.79 against
@@ -164,7 +167,11 @@ correlation with variability is **−0.20** (95 % CI −0.41 to +0.02, *p* =
 31 %, both together 47 % — variability adds two points. Within the ADHD group
 alone the order reverses (variability −0.63, accuracy 0.54; controls 0.71 and
 −0.49), so the claim survives as a statement about 35 children and fails for
-the 79.
+the 79. (*Re-read 2026-12-18:* the reversal of the raw order rests on one
+child — without the child at drift 0.13 it is 0.66 against −0.63 — and the
+difference from the controls is within chance; what does hold inside the
+ADHD group is the partial correlation with variability, −0.47, where the
+controls read −0.04. Next section.)
 
 **The group difference in *a* is carried by accuracy.** Residualised on
 accuracy across all 79 children, the boundary's Cohen's *d* goes from −0.82 to
@@ -192,12 +199,129 @@ decimal (0.7292 → 0.7286). The boundary on its own classifies at 0.68, below
 accuracy, and adding variability to it buys 0.001.
 
 **What this does not show.** It does not show that the boundary measures
-nothing — within the ADHD group it tracks variability more than accuracy, and
-a task with accuracy at ceiling would be the place to see what is left. It
-does not test the model's fit (see Caveats: the median child is a poor fit).
-Partial correlations are linear; the residualising is a least-squares line on
-all 79 children, groups pooled. The LOO AUCs here have the same two-tenths
-intervals as the table in "Who is being compared".
+nothing — within the ADHD group it tracks variability once accuracy is held
+(the partial, not the raw order; next section), and a task with accuracy at
+ceiling would be the place to see what is left. It does not test the model's
+fit (see Caveats: the median child is a poor fit). Partial correlations are
+linear; the residualising is a least-squares line on all 79 children, groups
+pooled. The LOO AUCs here have the same two-tenths intervals as the table in
+"Who is being compared"; the *differences* from accuracy alone are much
+narrower — the next section has them.
+
+### Within the ADHD group, and what the identity hides
+
+Three things the section above left open, read from the same per-child fits
+(`results/within_group_check.json`; computed 2026-12-18). Intervals are
+child-level bootstraps (5 000 resamples); the permutation tests shuffle the
+diagnosis labels (20 000).
+
+**1. The within-ADHD reversal is one child; the partial is not.**
+
+| group | *n* | *a* ~ accuracy | *a* ~ variability | partial: variability, given accuracy | partial: accuracy, given variability |
+|---|---|---|---|---|---|
+| ADHD, all 35 | 35 | +0.54 [+0.30, +0.77] | −0.63 [−0.80, −0.43] | −0.47 [−0.71, −0.13] | +0.29 [−0.07, +0.62] |
+| ADHD, the 31 medicated | 31 | +0.59 [+0.32, +0.83] | −0.63 [−0.80, −0.38] | −0.46 [−0.71, −0.04] | +0.39 [+0.03, +0.74] |
+| ADHD without the child at drift 0.13 | 34 | +0.66 [+0.52, +0.79] | −0.63 [−0.80, −0.43] | −0.36 [−0.64, −0.05] | +0.42 [+0.11, +0.68] |
+| controls, 44 | 44 | +0.71 [+0.61, +0.80] | −0.49 [−0.69, −0.23] | −0.04 [−0.39, +0.32] | +0.59 [+0.39, +0.76] |
+
+On all 35 the raw order does reverse (0.54 against −0.63), as the section
+above says. Leave one child out at a time and the accuracy correlation runs
+0.51 to 0.66; the far end is the child with drift 0.13 (sub-01: accuracy
+0.53, the lowest in the cohort), and without that one child the two are
+level, **0.66 against −0.63**. The 31 medicated read 0.59 against −0.63. So
+the reversal of the raw order is a statement about one child's position in a
+scatter of 35. Against the controls, neither raw correlation differs by more
+than chance:
+
+| quantity | ADHD − control | permutation *p* |
+|---|---|---|
+| *a* ~ accuracy | −0.17 | 0.09 |
+| *a* ~ variability | −0.14 | 0.30 |
+| partial, variability given accuracy | −0.43 | 0.10 |
+| partial, accuracy given variability | −0.31 | 0.06 |
+
+What does sit in the ADHD group and not in the controls is the partial:
+holding accuracy, the boundary still tracks variability at **−0.47 [−0.71,
+−0.13]** on all 35, −0.46 on the medicated and −0.36 [−0.64, −0.05] without
+the one child — clear of zero every way — where the controls read **−0.04
+[−0.39, +0.32]**. In the controls the boundary is accuracy and nothing else
+(partial with accuracy +0.59 [+0.39, +0.76]); in the ADHD group it carries a
+second thing. Whether the two groups really differ in this is a
+35-against-44 question the data answer at *p* = 0.10 — plausible, not shown.
+Accuracy is not more compressed in the ADHD group (sd 0.090 against 0.074),
+so range restriction does not explain the controls' zero.
+
+**2. The identity is a stretch.** The section above says *w* = *v*·*a* is
+logit(accuracy) "by construction, up to what the timing adds", with
+sigmoid(*w*) within 0.0002 of accuracy on average. The average hides the
+shape. Regressed on logit(accuracy), **w = 1.94 · logit(accuracy) − 1.22**
+(slope bootstrap 1.81 to 2.10), and sigmoid(*w*) on accuracy has slope 1.55,
+crossing the identity at accuracy 0.82. Every child in the upper half of the
+accuracy range (39 of 39 above the median) has sigmoid(*w*) *above* accuracy,
+and only 9 of the 40 at or below the median do; by accuracy tercile the mean
+deviation is −0.081 / +0.028 / +0.053; 22 children are more than 0.05 above,
+21 more than 0.05 below. The error count pins *w* to logit(accuracy) in the
+likelihood; the correct-response times pull it outward, about twice as far
+from zero as the error count alone would put it. So "accuracy, transformed"
+is right about the correlation (0.97) and wrong about the transform: what the
+timing adds is systematic, not scatter. Raw, the deviation correlates −0.69
+with variability and +0.64 with the trial count, but both are accuracy by
+another route (it correlates +0.77 with accuracy itself); holding accuracy:
+
+| correlate of sigmoid(*w*) − accuracy, given accuracy | partial *r* [95 % CI] |
+|---|---|
+| reaction-time variability | −0.38 [−0.57, −0.14] |
+| mean reaction time | +0.34 [+0.08, +0.53] |
+| KS misfit of the child's fit | +0.30 [−0.03, +0.56] |
+| usable trials | +0.13 [−0.08, +0.34] |
+| non-decision time | +0.11 [−0.07, +0.28] |
+
+A child with more variable reaction times gets a *w* nearer logit(accuracy)
+or below it; a slower child a *w* further out; the worse the child's
+distributional fit, the further out as well (+0.30, interval touching zero) —
+the stretch is at least partly misfit, and the data do not say how much. By
+group, the deviation is lower in the ADHD group (−0.020 against +0.016,
+*d* = −0.58, *p* = 0.011), but holding accuracy *d* = +0.19 — the group
+difference is the accuracy difference, again. As a classifier the deviation
+alone scores LOO AUC 0.62, and accuracy + deviation 0.719, below accuracy
+alone (0.729): the stretch carries no diagnosis.
+
+**3. The intervals the 10-30 table did not have.** Same bootstrap as "How
+wide the AUC table is" below (5 000 stratified resamples, paired across
+feature sets):
+
+| Features | LOO AUC | 95 % CI | accuracy − this | 95 % CI | resamples where this beats accuracy |
+|---|---|---|---|---|---|
+| accuracy alone | 0.729 | 0.61 – 0.83 | — | — | — |
+| accuracy + boundary *a* | 0.729 | 0.61 – 0.83 | +0.001 | −0.032 – +0.032 | 47 % |
+| accuracy + drift *v* | 0.726 | 0.61 – 0.83 | +0.003 | +0.000 – +0.010 | 0 % |
+| accuracy + non-decision *t₀* | 0.710 | 0.59 – 0.82 | +0.019 | −0.006 – +0.049 | 7 % |
+| *w* = *v*·*a* alone | 0.715 | 0.60 – 0.82 | +0.014 | −0.010 – +0.040 | 13 % |
+| drift *v* alone | 0.704 | 0.58 – 0.82 | +0.025 | +0.001 – +0.053 | 2 % |
+| boundary *a* alone | 0.679 | 0.56 – 0.79 | +0.050 | −0.034 – +0.136 | 12 % |
+| boundary *a* + RT variability | 0.681 | 0.56 – 0.79 | +0.049 | −0.025 – +0.123 | 10 % |
+| RT variability alone | 0.640 | 0.51 – 0.76 | +0.089 | −0.009 – +0.191 | 4 % |
+| non-decision *t₀* alone | 0.606 | 0.48 – 0.73 | +0.123 | +0.008 – +0.244 | 2 % |
+
+The AUCs are all two tenths wide, as the section above said. The differences
+are not: adding the boundary to accuracy is +0.001 with an interval of
+±0.03, and the boundary helps in 47 % of resamples — a coin; adding the drift
+leaves accuracy alone ahead or level in 4 990 of 5 000 resamples, by 0.000 to
+0.010; and the drift *alone* is behind accuracy in 98 % of resamples with an
+interval clear of zero (+0.001 to +0.053), as is non-decision time alone
+(behind by 0.12 [0.01, 0.24]) — the two comparisons in either table where a
+model parameter loses to accuracy reliably, where the three-parameter set did
+not (−0.021 to +0.078). The boundary alone, *w* alone, variability alone and
+boundary + variability all straddle zero.
+
+**What this does not show.** It does not show that the boundary's second
+correlation in the ADHD group is a property of ADHD rather than of
+medication (31 of the 35) or of these 35 children; the group difference in
+the partial is *p* = 0.10. The stretch is read from the fitted *w*, not from a
+re-fit — whether it survives across-trial variability or error reaction
+times in the likelihood is the question the Caveats already ask. The
+bootstrap resamples the out-of-fold probabilities, not the fits. All
+intervals are percentile intervals on 35, 44 or 79 children.
 
 ### Who is being compared
 
